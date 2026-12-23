@@ -121,7 +121,7 @@ func (r *Reader) handleLatest() []byte {
 		crc := r.buffer[end+1 : end+5]
 		crcExpected := r.crc16ARC(r.buffer[start : end+1])
 		crcActual, err := strconv.ParseUint(string(crc), 16, 16)
-		telegram := append([]byte(nil), msg...)
+		telegram := append([]byte(nil), r.buffer[start:end+1]...)
 		r.buffer = r.buffer[consume:]
 		if err != nil || crcActual != uint64(crcExpected) {
 			return nil
@@ -129,7 +129,8 @@ func (r *Reader) handleLatest() []byte {
 		return append(telegram, crc...)
 	}
 
-	telegram := append(append([]byte(nil), msg...), fmt.Sprintf("%04X", r.crc16ARC(msg))...)
+	telegram := append(append([]byte(nil), msg...), '!')
+	telegram = append(telegram, fmt.Sprintf("%04X", r.crc16ARC(telegram))...)
 	r.buffer = r.buffer[consume:]
 	return telegram
 }

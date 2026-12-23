@@ -61,6 +61,15 @@ func setFileConfig(f *os.File, config Config) error {
 
 	termios.Cflag &^= unix.CBAUD | unix.CSIZE | unix.CSTOPB | unix.PARENB | unix.PARODD | unix.CMSPAR
 	termios.Cflag |= uint32(flags)
+	termios.Cflag |= unix.CREAD | unix.CLOCAL
+
+	termios.Iflag &^= unix.IGNBRK | unix.BRKINT | unix.PARMRK |
+		unix.ISTRIP | unix.INLCR | unix.IGNCR | unix.ICRNL | unix.IXON
+	termios.Iflag |= unix.IGNPAR
+	termios.Oflag &^= unix.OPOST
+	termios.Lflag &^= unix.ECHO | unix.ECHONL | unix.ICANON | unix.ISIG | unix.IEXTEN
+	termios.Cc[unix.VMIN] = 1
+	termios.Cc[unix.VTIME] = 0
 	termios.Ispeed = rate
 	termios.Ospeed = rate
 

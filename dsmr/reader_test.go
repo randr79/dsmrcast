@@ -23,7 +23,7 @@ func TestReaderHandleSplitTelegram(t *testing.T) {
 	if telegram == nil {
 		t.Fatal("complete telegram was not returned")
 	}
-	expected := append(append([]byte(nil), message...), crc...)
+	expected := append(append(append([]byte(nil), message...), '!'), crc...)
 	if string(telegram) != string(expected) {
 		t.Fatalf("telegram = %q, want %q", telegram, expected)
 	}
@@ -34,7 +34,8 @@ func TestReaderHandleMultipleTelegrams(t *testing.T) {
 	reader.buffer = []byte("/one!/two!")
 
 	telegram := reader.handleLatest()
-	expected := fmt.Sprintf("/two%04X", reader.crc16ARC([]byte("/two")))
+	telegramWithoutCRC := []byte("/two!")
+	expected := fmt.Sprintf("%s%04X", telegramWithoutCRC, reader.crc16ARC(telegramWithoutCRC))
 	if string(telegram) != expected {
 		t.Fatalf("latest telegram = %q, want %q", telegram, expected)
 	}
@@ -45,7 +46,8 @@ func TestReaderHandleNextPartialNextTelegramRetained(t *testing.T) {
 	reader.buffer = []byte("/one!/two")
 
 	telegram := reader.handleLatest()
-	expected := fmt.Sprintf("/one%04X", reader.crc16ARC([]byte("/one")))
+	telegramWithoutCRC := []byte("/one!")
+	expected := fmt.Sprintf("%s%04X", telegramWithoutCRC, reader.crc16ARC(telegramWithoutCRC))
 	if string(telegram) != expected {
 		t.Fatalf("latest telegram = %q, want %q", telegram, expected)
 	}
@@ -67,7 +69,7 @@ func TestReaderHandleSkipsInvalidCRC(t *testing.T) {
 	if telegram == nil {
 		t.Fatal("telegram after invalid CRC was not returned")
 	}
-	expected := append(append([]byte(nil), message...), crc...)
+	expected := append(append(append([]byte(nil), message...), '!'), crc...)
 	if string(telegram) != string(expected) {
 		t.Fatalf("telegram = %q, want %q", telegram, expected)
 	}

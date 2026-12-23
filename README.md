@@ -121,6 +121,13 @@ go test ./...
 go vet ./...
 ```
 
+The default suite does not require serial hardware. To exercise a connected
+DSMR 5 meter, opt into the integration test:
+
+```sh
+sudo env DSMRCAST_INTEGRATION_DEVICE=/dev/ttyUSB0 go test ./dsmr -run SerialIntegration -count=1
+```
+
 ## License
 
 Licensed under the [MIT License](LICENSE).
