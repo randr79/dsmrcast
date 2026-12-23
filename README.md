@@ -70,6 +70,9 @@ Run it directly during development:
 ./bin/dsmrcast -config configs/dsmrcast.example.json
 ```
 
+Static Linux `amd64` and `arm64` binaries are also attached to GitHub
+releases.
+
 Stop it with `SIGINT` or `SIGTERM`.
 
 ## Install on systemd Linux
