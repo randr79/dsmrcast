@@ -77,7 +77,20 @@ Stop it with `SIGINT` or `SIGTERM`.
 
 ## Install on systemd Linux
 
-Run the installer as root:
+Install a prebuilt binary from the latest GitHub Release:
+
+```sh
+curl -fsSLO \
+  https://raw.githubusercontent.com/randr79/dsmrcast/main/install-binary.sh
+chmod +x install-binary.sh
+sudo ./install-binary.sh
+```
+
+Set `DSMRCAST_VERSION=v1.0.0` to pin a release. The installer selects the
+appropriate `amd64` or `arm64` Linux binary automatically, verifies the release
+checksum, and does not replace an existing configuration.
+
+To build from source instead:
 
 ```sh
 sudo ./install.sh
