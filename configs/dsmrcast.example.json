@@ -1,0 +1,10 @@
+{
+  "serial_port": "/dev/ttyUSB0",
+  "dsmr_version": 5,
+  "read_timeout": "30s",
+  "network": {
+    "mode": "multicast",
+    "ip": "239.255.0.1",
+    "port": 53667
+  }
+}
